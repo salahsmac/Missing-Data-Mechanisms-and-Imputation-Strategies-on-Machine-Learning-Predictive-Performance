@@ -1,0 +1,22 @@
+{
+  "seed": 20261214,
+  "n_splits": 5,
+  "n_repeats": 2,
+  "missing_rates": [0.1, 0.2, 0.3, 0.5],
+  "mechanisms": ["MCAR", "MAR", "MNAR_threshold", "MNAR_logistic"],
+  "imputers": ["mean_mode", "median_mode", "mixed_knn", "iterative", "missforest", "hyperimpute"],
+  "models": ["logistic_regression", "random_forest", "xgboost"],
+  "primary_metric": "macro_f1",
+  "target_rate_denominator": "all predictor cells",
+  "knn_neighbors": 5,
+  "knn_reference_rows": 384,
+  "iterative_max_iter": 3,
+  "iterative_trees": 30,
+  "missforest_max_iter": 2,
+  "missforest_trees": 20,
+  "forest_n_estimators": 120,
+  "xgb_n_estimators": 150,
+  "mice_imputations": 5,
+  "mice_trees": 20,
+  "checkpoint_every_fold": true
+}
