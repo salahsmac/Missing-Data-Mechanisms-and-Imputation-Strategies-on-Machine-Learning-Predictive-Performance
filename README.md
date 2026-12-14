@@ -1,8 +1,8 @@
 # Missing-Data Mechanisms and Imputation Strategies on Machine Learning Predictive Performance
 
-This repository contains the code and research report for a controlled comparison of missing-data mechanisms and imputation strategies. The project asks how masking patterns and missingness rates affect classification performance, value reconstruction, and runtime.
+This repository contains the code, research report, and academic presentation for a controlled comparison of missing-data mechanisms and imputation strategies. The project asks how masking patterns and missingness rates affect classification performance, value reconstruction, and runtime.
 
-Read [REPORT.md](REPORT.md) for the purpose, expected patterns, and pipeline overview. [PROTOCOL.md](PROTOCOL.md) specifies the methods and evaluation rules.
+Read [REPORT.md](REPORT.md) for the purpose, expected patterns, and pipeline overview. [PROTOCOL.md](PROTOCOL.md) specifies the methods and evaluation rules. The 15-slide [research presentation](Research_Presentation_Missing_Data_Study.pptx) is intended for an academic project review; its expected outcomes are hypotheses, not findings.
 
 ## Research question
 
@@ -16,6 +16,8 @@ How do missingness mechanisms and rates affect predictive performance, reconstru
 - `outputs/runs/pilot/` and `outputs/runs/full/`: raw scores, tables, figures, logs, and environment manifests for the main grid.
 - `outputs/ablations/`: missingness-indicator and MICE tables and figures.
 - `requirements.txt`: pinned Python dependencies.
+- `create_presentation.py`: creates the editable PowerPoint presentation.
+- `Research_Presentation_Missing_Data_Study.pptx`: academic slide deck; regenerate with `python create_presentation.py`.
 
 ## Run
 
