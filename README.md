@@ -22,6 +22,9 @@ How do missingness mechanisms and rates affect predictive performance, reconstru
 - `create_results_presentation.py`: regenerates the results figures and presentation from the local `outputs/` files.
 - `Research_Presentation_Full_Run_Results.pptx`: teacher-facing deck with completed findings.
 - `report_figures/`: concise PNG/PDF figures used in the report and deck.
+- `Research_Presentation_Simple_English.pptx`: simpler-language version of the results presentation.
+- `PRESENTATION_SCRIPT_SIMPLE_ENGLISH.docx` and `.md`: slide-by-slide speaking script in simple English.
+- `create_simple_english_materials.py`: regenerates the simpler deck and speaking script.
 
 ## Run
 
