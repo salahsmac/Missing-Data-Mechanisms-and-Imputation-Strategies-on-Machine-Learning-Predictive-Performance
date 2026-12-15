@@ -52,6 +52,11 @@ def analyze(output_dir: Path, run_mode: str = "full") -> None:
     quality = pd.read_csv(quality_path) if quality_path.exists() else pd.DataFrame()
     if not quality.empty:
         quality = quality[quality["status"].eq("ok")].copy()
+        # The imputation is repeated for each prediction model, but reconstruction
+        # metrics refer to the same masked cells. Keep one metric record per unique
+        # dataset/fold/mask/imputer condition; runtime remains in the score table.
+        quality = quality.drop_duplicates(
+            ["dataset", "fold", "mechanism", "rate", "imputer"], keep="first")
         qmetrics = [m for m in ["numeric_mae", "numeric_rmse", "numeric_nrmse", "categorical_accuracy"] if m in quality]
         qsummary = _summary(quality, ["dataset", "mechanism", "rate", "imputer"], qmetrics)
         qsummary.to_csv(table_dir / f"{run_mode}_imputation_summary.csv", index=False)
@@ -62,13 +67,23 @@ def analyze(output_dir: Path, run_mode: str = "full") -> None:
     runtime.to_csv(table_dir / f"{run_mode}_runtime_summary.csv", index=False)
 
     # Paired fold-level score differences are retained for later corrected tests.
-    paired = scores.pivot_table(index=["dataset", "fold", "mechanism", "rate", "model"],
-                                columns="imputer", values="macro_f1", aggfunc="first")
-    if "native_nan" in paired.columns:
-        diff = paired.drop(columns=["native_nan"]).subtract(paired["native_nan"], axis=0)
-        native_differences = diff.stack(future_stack=True).rename("macro_f1_difference").reset_index()
+    pair_keys = ["dataset", "fold", "mechanism", "rate", "model"]
+    native_rows = scores[scores["imputer"].eq("native_nan") & scores["rate"].gt(0)]
+    if not native_rows.empty:
+        native_models = native_rows["model"].dropna().unique()
+        candidates = scores[
+            scores["rate"].gt(0)
+            & scores["model"].isin(native_models)
+            & ~scores["imputer"].isin(["native_nan", "complete_reference"])
+        ]
+        native_differences = candidates.merge(
+            native_rows[pair_keys + ["macro_f1"]], on=pair_keys,
+            suffixes=("", "_native"), validate="many_to_one")
+        native_differences["macro_f1_difference"] = (
+            native_differences["macro_f1"] - native_differences["macro_f1_native"])
         native_differences = native_differences.rename(columns={"imputer": "strategy"})
-        native_differences.to_csv(table_dir / f"{run_mode}_paired_vs_native_nan.csv", index=False)
+        native_differences[[*pair_keys, "strategy", "macro_f1_difference"]].to_csv(
+            table_dir / f"{run_mode}_paired_vs_native_nan.csv", index=False)
         _summary(native_differences,
                  ["dataset", "mechanism", "rate", "model", "strategy"],
                  ["macro_f1_difference"]).to_csv(

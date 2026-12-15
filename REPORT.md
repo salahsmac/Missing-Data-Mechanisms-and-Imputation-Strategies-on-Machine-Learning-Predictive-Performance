@@ -43,7 +43,7 @@ The full design uses repeated stratified grouped 5-fold cross-validation with tw
 - 5 scored imputation methods
 - 3 prediction models, plus a native-NaN XGBoost comparison
 
-The grid therefore contains 640 dataset/fold/mechanism/rate conditions. A complete-data reference is also evaluated for every fold. The final full output is still being generated; its CSV files are checkpoints, not final findings.
+The grid therefore contains 640 dataset/fold/mechanism/rate conditions. A complete-data reference is also evaluated for every fold. The full run has now completed; see [RESULTS_REPORT.md](RESULTS_REPORT.md) for the empirical findings and interpretation.
 
 ### Missingness mechanisms
 
@@ -132,8 +132,8 @@ These are reasonable expectations to test, not conclusions:
 
 Outputs are written under `outputs/runs/pilot/`, `outputs/runs/full/`, and `outputs/ablations/`. The full score and imputation-quality CSVs are the raw records; tables and figures are generated after their run phase completes. Source data remain outside the repository and should be placed in sibling dataset folders as documented in `README.md`.
 
-## 8. Current status and interpretation
+## 8. Run completion and interpretation
 
-The pilot completed with 140 score rows and no recorded failures. The full grid is still running; its current CSVs contain partial results and must not be cited as final findings. This report describes the research plan, what the code computes, and the patterns we intend to evaluate. It does not claim that any method has already won.
+The pilot completed with 140 score rows and no recorded failures. The full grid and both targeted ablations have since completed. The run summary reports 640 completed blocks; all 10,360 prediction rows and all ablation rows are successful. The detailed output audit, findings, and limitations are in [RESULTS_REPORT.md](RESULTS_REPORT.md).
 
-Before writing final conclusions, wait for the full grid and both ablations to finish, check `errors.csv`, confirm expected row counts, and use the generated summary tables and figures.
+This document remains the design and methods report. Use the results report for observed outcomes; its averages are descriptive, and repeated cross-validation folds are not independent datasets.

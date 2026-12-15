@@ -2,7 +2,7 @@
 
 This repository contains the code, research report, and academic presentation for a controlled comparison of missing-data mechanisms and imputation strategies. The project asks how masking patterns and missingness rates affect classification performance, value reconstruction, and runtime.
 
-Read [REPORT.md](REPORT.md) for the purpose, expected patterns, and pipeline overview. [PROTOCOL.md](PROTOCOL.md) specifies the methods and evaluation rules. The 15-slide [research presentation](Research_Presentation_Missing_Data_Study.pptx) is intended for an academic project review; its expected outcomes are hypotheses, not findings.
+Read [REPORT.md](REPORT.md) for the research plan and [RESULTS_REPORT.md](RESULTS_REPORT.md) for the completed full-run analysis. [PROTOCOL.md](PROTOCOL.md) specifies the methods and evaluation rules. The 18-slide [full-results presentation](Research_Presentation_Full_Run_Results.pptx) summarizes the completed run for an academic review. The earlier [research-plan presentation](Research_Presentation_Missing_Data_Study.pptx) remains available.
 
 ## Research question
 
@@ -18,6 +18,10 @@ How do missingness mechanisms and rates affect predictive performance, reconstru
 - `requirements.txt`: pinned Python dependencies.
 - `create_presentation.py`: creates the editable PowerPoint presentation.
 - `Research_Presentation_Missing_Data_Study.pptx`: academic slide deck; regenerate with `python create_presentation.py`.
+- `RESULTS_REPORT.md`: completed full-run results and interpretation.
+- `create_results_presentation.py`: regenerates the results figures and presentation from the local `outputs/` files.
+- `Research_Presentation_Full_Run_Results.pptx`: teacher-facing deck with completed findings.
+- `report_figures/`: concise PNG/PDF figures used in the report and deck.
 
 ## Run
 
